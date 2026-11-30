@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Modello 3D Interattivo – P.zza S. Spirito 3 (Specchio Reale)</title>
+  <title>Modello 3D Interattivo – P.zza S. Spirito 3 (Cucina & Sottosoppalco)</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #12141a; color: #f0f2f5; user-select: none; }
     #canvas-container { width: 100vw; height: 100vh; position: relative; }
-    #ui-panel { position: absolute; top: 12px; left: 12px; width: 340px; background: rgba(18,21,28,0.93); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.13); border-radius: 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.55); z-index: 10; transition: transform 0.25s ease; max-height: calc(100vh - 24px); display: flex; flex-direction: column; overflow: hidden; }
-    #ui-panel.collapsed { transform: translateX(-360px); }
+    #ui-panel { position: absolute; top: 12px; left: 12px; width: 342px; background: rgba(18,21,28,0.93); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.13); border-radius: 14px; box-shadow: 0 14px 36px rgba(0,0,0,0.55); z-index: 10; transition: transform 0.25s ease; max-height: calc(100vh - 24px); display: flex; flex-direction: column; overflow: hidden; }
+    #ui-panel.collapsed { transform: translateX(-362px); }
     #toggle-ui { position: absolute; top: 12px; left: 12px; z-index: 9; background: rgba(18,21,28,0.9); color: #fff; border: 1px solid rgba(255,255,255,0.2); border-radius: 10px; padding: 8px 13px; cursor: pointer; font-size: 13px; font-weight: 600; }
     .panel-header { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px 9px; border-bottom: 1px solid rgba(255,255,255,0.1); }
     .panel-header h1 { font-size: 13.5px; font-weight: 700; color: #fff; }
@@ -77,7 +77,7 @@
 
   <div id="ui-panel">
     <div class="panel-header">
-      <div><h1>P.zza S. Spirito 3 – Firenze</h1><span>Soluzione D • Specchio Riflettente Reale</span></div>
+      <div><h1>P.zza S. Spirito 3 – Firenze</h1><span>Soluzione D • Recupero Mobili & Sottosoppalco</span></div>
       <button class="close-btn" id="close-ui" title="Nascondi pannello">×</button>
     </div>
 
@@ -89,7 +89,33 @@
     </div>
 
     <div class="tab-content active" id="tab-nav">
-      <div class="highlight-box">
+      <div class="section-title">Viste Rapide</div>
+      <div class="btn-grid">
+        <button class="btn full" data-view="plastico">🏠 Vista Plastico (Sezione)</button>
+        <button class="btn" data-view="sottosoppalco">📦 Sottosoppalco (Fronte)</button>
+        <button class="btn" data-view="dentro_sotto">🔍 Dentro Sottosoppalco</button>
+        <button class="btn" data-view="cucina">🍳 Cucina & Frigo Inox</button>
+        <button class="btn" data-view="nicchia">🧱 Nicchia (5 Idee)</button>
+        <button class="btn" data-view="soggiorno">🛋️ Soggiorno</button>
+        <button class="btn" data-view="arco">🍽️ Arco & Tavolo</button>
+        <button class="btn" data-view="scrivania">💻 Scrivania Soppalco</button>
+        <button class="btn" data-view="soppalco">🛏️ Soppalco / Letto</button>
+        <button class="btn" data-view="bagno">🚿 Bagno</button>
+        <button class="btn" data-view="lavatoio">🧺 Lavatoio (Oblò)</button>
+      </div>
+
+      <div class="section-title">Porte & Sportelli (o cliccali nel 3D)</div>
+      <div class="btn-grid">
+        <button class="btn" data-door="dispensa">🥫 Dispensa (Sx)</button>
+        <button class="btn" data-door="ripostiglio">🚪 Accesso Sotto (Dx)</button>
+        <button class="btn full active" id="btn-desk-fold">💻 Scrivania: Aperta (Ribalta)</button>
+        <button class="btn full" id="btn-saloon">🚿 Ante Doccia Saloon (Apri/Chiudi)</button>
+        <button class="btn" data-door="ingresso">🚪 Ingresso</button>
+        <button class="btn" data-door="bagno">🚪 Porta Bagno</button>
+        <button class="btn full" data-door="lavatoio">🚪 Porta Lavatoio</button>
+      </div>
+
+      <div class="highlight-box" style="margin-top:10px;">
         <div class="section-title" style="margin-top:0; color:#f4a259;">🧱 Soluzioni Nicchia Scavata</div>
         <div class="btn-grid">
           <button class="btn full" data-niche="finestra_mensole">🌿 Finestra Luminosa + Mensole</button>
@@ -104,36 +130,11 @@
         </label>
       </div>
 
-      <div class="section-title">Modalità</div>
-      <div class="btn-grid">
+      <div class="section-title">Modalità & Sezioni</div>
+      <div class="btn-grid" style="margin-bottom:6px;">
         <button class="btn active" id="mode-orbit">🔄 Orbita 3D</button>
         <button class="btn" id="mode-fp">🚶 Cammina (1ª P.)</button>
       </div>
-
-      <div class="section-title">Viste Rapide</div>
-      <div class="btn-grid">
-        <button class="btn full" data-view="plastico">🏠 Vista Plastico (Sezione)</button>
-        <button class="btn" data-view="nicchia">🧱 Nicchia (Focus)</button>
-        <button class="btn" data-view="cucina">🍳 Cucina</button>
-        <button class="btn" data-view="soggiorno">🛋️ Soggiorno</button>
-        <button class="btn" data-view="arco">🍽️ Arco & Tavolo</button>
-        <button class="btn" data-view="scrivania">💻 Scrivania Soppalco</button>
-        <button class="btn" data-view="soppalco">🛏️ Soppalco / Letto</button>
-        <button class="btn" data-view="bagno">🚿 Bagno</button>
-        <button class="btn" data-view="lavatoio">🧺 Lavatoio (Oblò)</button>
-      </div>
-
-      <div class="section-title">Elementi Apribili (Porte, Saloon, Scrivania)</div>
-      <div class="btn-grid">
-        <button class="btn full active" id="btn-desk-fold">💻 Scrivania: Aperta (Ribalta)</button>
-        <button class="btn full" id="btn-saloon">🚿 Ante Doccia Saloon (Apri/Chiudi)</button>
-        <button class="btn" data-door="ingresso">🚪 Ingresso</button>
-        <button class="btn" data-door="bagno">🚪 Porta Bagno</button>
-        <button class="btn" data-door="lavatoio">🚪 Lavatoio</button>
-        <button class="btn" data-door="ripostiglio">🚪 Ripostiglio</button>
-      </div>
-
-      <div class="section-title">Visualizzazione</div>
       <label class="toggle-row"><span>Mostra Soffitto e Travi</span><input type="checkbox" id="chk-ceiling" checked /></label>
       <label class="toggle-row"><span>Nascondi Parete Est (Scala)</span><input type="checkbox" id="chk-cut-east" /></label>
       <label class="toggle-row"><span>Nascondi Parete Ovest (Corte)</span><input type="checkbox" id="chk-cut-west" /></label>
@@ -219,7 +220,7 @@
     <div></div><button class="pad-btn" data-move="fwd">▲</button><div></div>
     <button class="pad-btn" data-move="left">◀</button><button class="pad-btn" data-move="back">▼</button><button class="pad-btn" data-move="right">▶</button>
   </div>
-  <div id="help-bar">Ruota la camera davanti allo specchio per vedere il riflesso reale della piantina e della stanza!</div>
+  <div id="help-bar">Clicca i 2 sportelli azzurri sotto il soppalco per aprire Dispensa (sx) e Accesso Sottosoppalco (dx)!</div>
 
   <script type="module">
     import * as THREE from 'three';
@@ -232,7 +233,7 @@
     scene.background = new THREE.Color(0x101319);
 
     const camera = new THREE.PerspectiveCamera(58, window.innerWidth / window.innerHeight, 0.06, 65);
-    camera.position.set(0.78, 1.62, 4.78);
+    camera.position.set(1.55, 1.38, 4.75);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true });
     renderer.setSize(window.innerWidth, window.innerHeight);
@@ -245,7 +246,7 @@
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true; controls.dampingFactor = 0.07;
-    controls.target.set(2.90, 1.48, 4.46);
+    controls.target.set(0.95, 0.78, 7.20);
     controls.maxDistance = 22; controls.minDistance = 0.25;
 
     const transformControls = new TransformControls(camera, renderer.domElement);
@@ -253,7 +254,6 @@
     scene.add(transformControls);
     transformControls.addEventListener('dragging-changed', e => { if (navMode === 'orbit') controls.enabled = !e.value; });
 
-    // --- TEXTURE PROCEDURALI ---
     function makeTransverseParquetCanvas() {
       const c = document.createElement('canvas'); c.width = 512; c.height = 512;
       const ctx = c.getContext('2d'); ctx.fillStyle = '#efefef'; ctx.fillRect(0, 0, 512, 512);
@@ -279,6 +279,15 @@
       const t = new THREE.CanvasTexture(parquetCanvas);
       t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(wX / 2.10, dZ / 1.52);
       t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+    }
+    function makeBrushedSteelTex() {
+      const c = document.createElement('canvas'); c.width = 256; c.height = 256;
+      const ctx = c.getContext('2d'); ctx.fillStyle = '#bfc5cc'; ctx.fillRect(0, 0, 256, 256);
+      for (let y = 0; y < 256; y += 2) {
+        const s = 182 + Math.floor(Math.random() * 24);
+        ctx.fillStyle = `rgb(${s},${s + 3},${s + 6})`; ctx.fillRect(0, y, 256, 1.5);
+      }
+      const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
     }
     function makeLargeGresSlabTex(rx, ry) {
       const c = document.createElement('canvas'); c.width = 512; c.height = 512;
@@ -317,17 +326,11 @@
     }
     function makeBrickTex(painted = false) {
       const c = document.createElement('canvas'); c.width = 256; c.height = 256;
-      const ctx = c.getContext('2d');
-      ctx.fillStyle = painted ? '#dcdad5' : '#d2c9bd'; ctx.fillRect(0, 0, 256, 256);
+      const ctx = c.getContext('2d'); ctx.fillStyle = painted ? '#dcdad5' : '#d2c9bd'; ctx.fillRect(0, 0, 256, 256);
       const rh = 256 / 9, cw = 256 / 3;
       for (let r = 0; r < 9; r++) for (let col = -1; col <= 3; col++) {
-        if (painted) {
-          const s = 238 + Math.floor(Math.random() * 14);
-          ctx.fillStyle = `rgb(${s},${s},${s})`;
-        } else {
-          const s = 152 + Math.floor(Math.random() * 34);
-          ctx.fillStyle = `rgb(${s},${Math.floor(s * 0.43)},${Math.floor(s * 0.30)})`;
-        }
+        const s = painted ? 238 + Math.floor(Math.random() * 14) : 152 + Math.floor(Math.random() * 34);
+        ctx.fillStyle = painted ? `rgb(${s},${s},${s})` : `rgb(${s},${Math.floor(s * 0.43)},${Math.floor(s * 0.30)})`;
         ctx.fillRect(col * cw + (r % 2) * (cw / 2) + 2, r * rh + 2, cw - 4, rh - 4);
       }
       const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; return t;
@@ -361,7 +364,7 @@
 
     const matParquetSogg = new THREE.MeshStandardMaterial({ map: makeSizedParquetTex(2.78, 3.46), color: 0xc49a6c, roughness: 0.52 });
     const matParquetCuc  = new THREE.MeshStandardMaterial({ map: makeSizedParquetTex(3.15, 3.60), color: 0xc49a6c, roughness: 0.52 });
-    const matParquetRip  = new THREE.MeshStandardMaterial({ map: makeSizedParquetTex(4.70, 2.55), color: 0xc49a6c, roughness: 0.52 });
+    const matParquetRip  = new THREE.MeshStandardMaterial({ map: makeSizedParquetTex(4.70, 3.70), color: 0xc49a6c, roughness: 0.52 });
     const matParquetSop1 = new THREE.MeshStandardMaterial({ map: makeSizedParquetTex(3.87, 2.50), color: 0xc49a6c, roughness: 0.52 });
     const matParquetSop2 = new THREE.MeshStandardMaterial({ map: makeSizedParquetTex(0.83, 1.30), color: 0xc49a6c, roughness: 0.52 });
     const allParquetMats = [matParquetSogg, matParquetCuc, matParquetRip, matParquetSop1, matParquetSop2];
@@ -379,11 +382,12 @@
       scala:       new THREE.MeshStandardMaterial({ map: texWood, color: 0x3a2417, roughness: 0.6 }),
       pavParquet:  matParquetSogg,
       bagnoTile:   matGresBathFloor,
-      cucinaMob:   new THREE.MeshStandardMaterial({ color: 0x7ea4b3, roughness: 0.48 }),
+      cucinaMob:   new THREE.MeshStandardMaterial({ color: 0x7ea4b3, roughness: 0.46 }),
       divano:      new THREE.MeshStandardMaterial({ color: 0x4b709c, roughness: 0.85 }),
       legnoMobili: new THREE.MeshStandardMaterial({ map: texWood, color: 0x8f562e, roughness: 0.52 })
     };
 
+    const matInox = new THREE.MeshStandardMaterial({ map: makeBrushedSteelTex(), color: 0xd9dfe6, metalness: 0.72, roughness: 0.28 });
     const matNicheCols = new THREE.MeshStandardMaterial({ map: texBrickPainted, color: 0xf4f1ea, roughness: 0.88 });
     const matNicheOpal = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xfff3de, emissiveIntensity: 1.35, roughness: 0.25, side: THREE.DoubleSide });
     const matFluted    = new THREE.MeshStandardMaterial({ map: makeFlutedGlassTex(), color: 0xffffff, emissive: 0xffe5bd, emissiveIntensity: 0.70, roughness: 0.28, side: THREE.DoubleSide });
@@ -411,11 +415,17 @@
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
       m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m;
     }
-    function createDoor({ id, label, w, h, t, pivotPos, panelOffset, openAngle, mat, parent = scene }) {
+    function createDoor({ id, label, w, h, t, pivotPos, panelOffset, openAngle, mat, parent = scene, bugna = false }) {
       const pivot = new THREE.Group(); pivot.position.set(...pivotPos);
       addBox(w, h, t, panelOffset[0], panelOffset[1], panelOffset[2], mat, pivot);
+      if (bugna) {
+        const bw = w - 0.14, bh = h - 0.16;
+        addBox(bw, bh, 0.014, panelOffset[0], panelOffset[1], panelOffset[2] - t / 2 - 0.005, mat, pivot);
+        addBox(bw + 0.03, 0.02, 0.018, panelOffset[0], panelOffset[1] + bh / 2, panelOffset[2] - t / 2 - 0.006, customMaterials.legnoMobili, pivot);
+        addBox(bw + 0.03, 0.02, 0.018, panelOffset[0], panelOffset[1] - bh / 2, panelOffset[2] - t / 2 - 0.006, customMaterials.legnoMobili, pivot);
+      }
       const isX = w > t;
-      addBox(isX ? 0.11 : t + 0.08, 0.03, isX ? t + 0.08 : 0.11, panelOffset[0] * 1.78, panelOffset[1] - 0.02, panelOffset[2] * 1.78, matChrome, pivot);
+      addBox(isX ? 0.05 : t + 0.07, 0.04, isX ? t + 0.07 : 0.05, panelOffset[0] * 1.76, panelOffset[1] + 0.05, panelOffset[2] * 1.76, bugna ? matBrass : matChrome, pivot);
       const doorObj = { id, label, pivot, isOpen: false, openAngle, currentAngle: 0 };
       pivot.traverse(ch => { if (ch.isMesh) ch.userData.doorObj = doorObj; });
       parent.add(pivot); doors[id] = doorObj; doorList.push(doorObj); return doorObj;
@@ -431,7 +441,6 @@
       document.getElementById('btn-saloon').classList.toggle('active', saloonOpen);
     }
 
-    // --- GEOMETRIA STRUTTURALE ---
     const H_SOG = 4.01, H_CUC = 3.83, Y_SOP = 1.58, T_WALL = 0.16;
     const X_EST = 2.75, X_SOP_W = -1.95;
     const Z_BATH_N = 5.80, Z_SOP_N = 7.00, Z_SUD = 9.50;
@@ -440,7 +449,7 @@
     // Pavimenti Piano Terra
     const floorSoggMesh = addBox(2.78, 0.12, 3.46, 1.37, -0.060, 1.73, matParquetSogg);
     const floorCucMesh  = addBox(3.15, 0.12, 3.60, 1.18, -0.061, 5.24, matParquetCuc);
-    const floorRipMesh  = addBox(4.70, 0.12, 2.55, 0.40, -0.062, 8.25, matParquetRip);
+    const floorRipMesh  = addBox(4.75, 0.12, 3.72, 0.40, -0.062, 7.66, matParquetRip);
     function setGroundFloorMode(mode) {
       const isP = mode === 'parquet';
       floorSoggMesh.material = isP ? matParquetSogg : matOrigCotto;
@@ -459,11 +468,47 @@
     addBox(1.45, 0.025, 1.10, -1.225, Y_SOP + 0.012, 6.35, matGresBathFloor);
     addBox(0.58, 0.14, 0.88, 3.04, Y_SOP - 0.07, 9.02, matGresBathFloor);
 
-    // Chiusura sotto-soppalco + ripostiglio
-    addBox(1.10, Y_SOP - 0.14, 0.08, 0.15, (Y_SOP - 0.14) / 2, 7.00, customMaterials.pareti);
-    addBox(0.35, Y_SOP - 0.14, 0.08, 1.74, (Y_SOP - 0.14) / 2, 7.00, customMaterials.pareti);
-    addBox(0.86, 0.24, 0.08, 1.13, Y_SOP - 0.26, 7.00, customMaterials.pareti);
-    createDoor({ id: 'ripostiglio', label: 'Ripostiglio', w: 0.84, h: 1.18, t: 0.04, pivotPos: [0.71, 0, 6.98], panelOffset: [0.42, 0.60, 0], openAngle: Math.PI * 0.48, mat: customMaterials.infissi });
+    // Muretti portanti da 8 cm con aperture + 2 sportelli azzurri recuperati sotto il soppalco
+    {
+      const hUnder = Y_SOP - 0.14, t8 = 0.08;
+      addBox(0.88, hUnder, t8, 0.02, hUnder / 2, 7.00, customMaterials.pareti);
+      addBox(0.11, hUnder, t8, 1.875, hUnder / 2, 7.00, customMaterials.pareti);
+      addBox(1.40, 0.05, t8, 1.14, hUnder - 0.025, 7.00, customMaterials.pareti);
+
+      // Muretto 8 cm sotto parete Est bagno con varco largo 1,35 m
+      addBox(t8, hUnder, 0.25, -0.42, hUnder / 2, 7.125, customMaterials.pareti);
+      addBox(t8, hUnder, 0.90, -0.42, hUnder / 2, 9.05,  customMaterials.pareti);
+      addBox(t8, 0.12,   1.35, -0.42, hUnder - 0.06, 7.925, customMaterials.pareti);
+
+      // Muretto 8 cm sotto parete Sud bagno con varco largo 1,06 m
+      addBox(0.24, hUnder, t8, -1.83, hUnder / 2, 7.00, customMaterials.pareti);
+      addBox(0.24, hUnder, t8, -0.54, hUnder / 2, 7.00, customMaterials.pareti);
+      addBox(1.06, 0.12,   t8, -1.18, hUnder - 0.06, 7.00, customMaterials.pareti);
+
+      // Mobile Dispensa recuperato e segato a sinistra (volume completo prof. 62 cm sotto il soppalco)
+      const dispGrp = new THREE.Group();
+      addBox(0.025, 1.39, 0.62, 1.16, 0.695, 7.33, customMaterials.legnoMobili, dispGrp);
+      addBox(0.025, 1.39, 0.62, 1.82, 0.695, 7.33, customMaterials.legnoMobili, dispGrp);
+      addBox(0.68, 0.025, 0.62, 1.49, 1.385, 7.33, customMaterials.legnoMobili, dispGrp);
+      addBox(0.68, 0.03,  0.62, 1.49, 0.015, 7.33, customMaterials.legnoMobili, dispGrp);
+      addBox(0.66, 1.39, 0.02,  1.49, 0.695, 7.63, customMaterials.legnoMobili, dispGrp);
+      [0.36, 0.72, 1.06].forEach(ry => addBox(0.63, 0.022, 0.56, 1.49, ry, 7.33, matLightWood, dispGrp));
+      const potA = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.14, 16), matChrome); potA.position.set(1.38, 0.44, 7.30); dispGrp.add(potA);
+      const potB = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.11, 16), matBrass);  potB.position.set(1.62, 0.43, 7.34); dispGrp.add(potB);
+      addBox(0.16, 0.18, 0.14, 1.38, 0.82, 7.30, matCeramic, dispGrp);
+      addBox(0.14, 0.22, 0.14, 1.60, 0.84, 7.32, new THREE.MeshStandardMaterial({ color: 0xb85c38 }), dispGrp);
+      scene.add(dispGrp);
+
+      createDoor({ id: 'dispensa', label: 'Dispensa (Sx)', w: 0.65, h: 1.38, t: 0.035, pivotPos: [1.82, 0, 6.97], panelOffset: [-0.325, 0.695, 0], openAngle: -Math.PI * 0.52, mat: customMaterials.cucinaMob, bugna: true });
+
+      // Sportello destro: porta accesso libero al sottosoppalco
+      addBox(0.03, 1.39, 0.06, 1.145, 0.695, 7.00, customMaterials.legnoMobili);
+      createDoor({ id: 'ripostiglio', label: 'Accesso Sottosoppalco (Dx)', w: 0.65, h: 1.38, t: 0.035, pivotPos: [0.48, 0, 6.97], panelOffset: [0.325, 0.695, 0], openAngle: Math.PI * 0.52, mat: customMaterials.cucinaMob, bugna: true });
+
+      addBox(0.45, 0.34, 0.55, 0.85, 0.17, 9.05, matLightWood);
+      addBox(0.42, 0.28, 0.48, 0.85, 0.48, 9.05, matWhite);
+      addBox(0.50, 0.32, 0.60, -1.25, 0.16, 8.75, matLightWood);
+    }
 
     // Parete Nord (Ingresso)
     addBox(1.26, H_SOG, T_WALL, 0.63, H_SOG / 2, -T_WALL / 2, customMaterials.pareti);
@@ -476,9 +521,7 @@
     addBox(0.36, 0.73, 0.09, 1.91, 2.825, -0.02, matGlassDark);
     addBox(0.28, 0.18, 0.04, 2.42, 1.75, 0.02, matWhite);
 
-    // =========================================================
-    // PARETE EST CON VERA NICCHIA SCAVATA (30 cm) + 5 SOLUZIONI (SPECCHIO REFLECTOR REALE!)
-    // =========================================================
+    // Parete Est + Nicchia scavata con 5 soluzioni + Lavatoio Oblò
     addBox(T_WALL, H_SOG, 3.40, X_EST + T_WALL / 2, H_SOG / 2, 1.70, customMaterials.pareti, wallEastGroup);
     addBox(T_WALL, H_CUC, 3.20, X_EST + T_WALL / 2, H_CUC / 2, 7.05, customMaterials.pareti, wallEastGroup);
     addBox(T_WALL, Y_SOP, 0.85, X_EST + T_WALL / 2, Y_SOP / 2, 9.075, customMaterials.pareti, wallEastGroup);
@@ -492,29 +535,21 @@
       const hole = new THREE.Path();
       hole.moveTo(nicheCenterZ - nicheR, nicheBaseY);
       hole.absarc(nicheCenterZ, nicheBaseY, nicheR, Math.PI, 0, true);
-      hole.lineTo(nicheCenterZ - nicheR, nicheBaseY);
-      hole.closePath();
+      hole.lineTo(nicheCenterZ - nicheR, nicheBaseY); hole.closePath();
       ws.holes.push(hole);
 
-      const carvedWall = new THREE.Mesh(
-        new THREE.ExtrudeGeometry(ws, { depth: 0.30, bevelEnabled: false, curveSegments: 36 }),
-        customMaterials.pareti
-      );
-      carvedWall.rotation.y = -Math.PI / 2;
-      carvedWall.position.set(3.05, 0, 0);
-      carvedWall.castShadow = true; carvedWall.receiveShadow = true;
-      wallEastGroup.add(carvedWall);
+      const carvedWall = new THREE.Mesh(new THREE.ExtrudeGeometry(ws, { depth: 0.30, bevelEnabled: false, curveSegments: 36 }), customMaterials.pareti);
+      carvedWall.rotation.y = -Math.PI / 2; carvedWall.position.set(3.05, 0, 0);
+      carvedWall.castShadow = true; carvedWall.receiveShadow = true; wallEastGroup.add(carvedWall);
 
       addBox(0.06, 1.10, 1.65, 3.08, 1.55, nicheCenterZ, customMaterials.pareti, wallEastGroup);
       addBox(0.29, 0.032, nicheR * 2 + 0.02, 2.895, nicheBaseY - 0.015, nicheCenterZ, customMaterials.infissi, wallEastGroup);
 
-      // Le due colonne incassate dentro lo scavo (X: 2.81 -> 3.035)
       const colsGrp = new THREE.Group();
       addBox(0.225, 0.66, 0.19, 2.922, nicheBaseY + 0.33, nicheCenterZ - 0.35, matNicheCols, colsGrp);
       addBox(0.225, 0.66, 0.19, 2.922, nicheBaseY + 0.33, nicheCenterZ + 0.30, matNicheCols, colsGrp);
       wallEastGroup.add(colsGrp);
 
-      // --- VARIANTE 1: ORIGINALE SCAVATA ---
       const vOrig = new THREE.Group();
       addBox(0.22, 0.025, 0.46, 2.92, nicheBaseY + 0.22, nicheCenterZ - 0.025, customMaterials.infissi, vOrig);
       addBox(0.22, 0.025, 0.46, 2.92, nicheBaseY + 0.45, nicheCenterZ - 0.025, customMaterials.infissi, vOrig);
@@ -525,7 +560,6 @@
       microSpot.position.set(2.89, nicheBaseY + nicheR - 0.015, nicheCenterZ); vOrig.add(microSpot);
       wallEastGroup.add(vOrig); nicheVariants.orig = vOrig;
 
-      // --- VARIANTE 2: FINTA FINESTRA LUMINOSA ---
       const vWin = new THREE.Group();
       const winDisk = new THREE.Mesh(new THREE.CircleGeometry(nicheR - 0.005, 36, 0, Math.PI), matNicheOpal);
       winDisk.rotation.y = -Math.PI / 2; winDisk.position.set(2.785, nicheBaseY, nicheCenterZ); vWin.add(winDisk);
@@ -538,66 +572,39 @@
       addBox(0.024, 0.024, 1.24, 2.768, nicheBaseY + 0.32, nicheCenterZ, matWhite, vWin);
       wallEastGroup.add(vWin); nicheVariants.finestra = vWin;
 
-      // --- VARIANTE 3: FINESTRA LUMINOSA SUL FONDO + MENSOLE ---
       const vHyb = new THREE.Group();
       const backOpal = new THREE.Mesh(new THREE.CircleGeometry(nicheR - 0.004, 36, 0, Math.PI), matNicheOpal);
       backOpal.rotation.y = -Math.PI / 2; backOpal.position.set(3.042, nicheBaseY, nicheCenterZ); vHyb.add(backOpal);
       addBox(0.22, 0.024, 0.46, 2.91, nicheBaseY + 0.22, nicheCenterZ - 0.025, matLightWood, vHyb);
       addBox(0.22, 0.024, 0.46, 2.91, nicheBaseY + 0.44, nicheCenterZ - 0.025, matLightWood, vHyb);
-      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.042, 0.09, 14), matCeramic);
-      pot.position.set(2.90, nicheBaseY + 0.05, nicheCenterZ + 0.50); vHyb.add(pot);
-      const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.075, 1), matPlant);
-      bush.position.set(2.90, nicheBaseY + 0.13, nicheCenterZ + 0.50); vHyb.add(bush);
+      const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.042, 0.09, 14), matCeramic); pot.position.set(2.90, nicheBaseY + 0.05, nicheCenterZ + 0.50); vHyb.add(pot);
+      const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.075, 1), matPlant); bush.position.set(2.90, nicheBaseY + 0.13, nicheCenterZ + 0.50); vHyb.add(bush);
       addBox(0.14, 0.16, 0.035, 2.90, nicheBaseY + 0.31, nicheCenterZ - 0.14, new THREE.MeshStandardMaterial({ color: 0xb85c38 }), vHyb);
       addBox(0.14, 0.14, 0.035, 2.90, nicheBaseY + 0.30, nicheCenterZ - 0.09, new THREE.MeshStandardMaterial({ color: 0x3a5f7d }), vHyb);
-      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.08, 12), matCeramic);
-      cup.position.set(2.90, nicheBaseY + 0.49, nicheCenterZ + 0.04); vHyb.add(cup);
+      const cup = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.028, 0.08, 12), matCeramic); cup.position.set(2.90, nicheBaseY + 0.49, nicheCenterZ + 0.04); vHyb.add(cup);
       wallEastGroup.add(vHyb); nicheVariants.finestra_mensole = vHyb;
 
-      // --- VARIANTE 4: ANTE + LUNETTA IN VETRO CANNETTATO ---
       const vAnte = new THREE.Group();
       addBox(0.024, 0.34, 1.32, 2.772, nicheBaseY + 0.17, nicheCenterZ, customMaterials.pareti, vAnte);
       addBox(0.028, 0.34, 0.008, 2.770, nicheBaseY + 0.17, nicheCenterZ - 0.26, matMetal, vAnte);
       addBox(0.028, 0.34, 0.008, 2.770, nicheBaseY + 0.17, nicheCenterZ + 0.24, matMetal, vAnte);
-      [-0.42, -0.02, 0.40].forEach(dz => {
-        const knob = new THREE.Mesh(new THREE.SphereGeometry(0.015, 10, 10), matBrass);
-        knob.position.set(2.752, nicheBaseY + 0.26, nicheCenterZ + dz); vAnte.add(knob);
-      });
+      [-0.42, -0.02, 0.40].forEach(dz => { const k = new THREE.Mesh(new THREE.SphereGeometry(0.015, 10, 10), matBrass); k.position.set(2.752, nicheBaseY + 0.26, nicheCenterZ + dz); vAnte.add(k); });
       const yCut = 0.34, halfW = Math.sqrt(nicheR * nicheR - yCut * yCut);
-      const lunShape = new THREE.Shape();
-      lunShape.moveTo(-halfW, yCut);
-      lunShape.absarc(0, 0, nicheR - 0.008, Math.PI - Math.asin(yCut / nicheR), Math.asin(yCut / nicheR), true);
-      lunShape.closePath();
-      const lunMesh = new THREE.Mesh(new THREE.ShapeGeometry(lunShape, 28), matFluted);
-      lunMesh.rotation.y = -Math.PI / 2; lunMesh.position.set(2.775, nicheBaseY, nicheCenterZ); vAnte.add(lunMesh);
+      const lunShape = new THREE.Shape(); lunShape.moveTo(-halfW, yCut); lunShape.absarc(0, 0, nicheR - 0.008, Math.PI - Math.asin(yCut / nicheR), Math.asin(yCut / nicheR), true); lunShape.closePath();
+      const lunMesh = new THREE.Mesh(new THREE.ShapeGeometry(lunShape, 28), matFluted); lunMesh.rotation.y = -Math.PI / 2; lunMesh.position.set(2.775, nicheBaseY, nicheCenterZ); vAnte.add(lunMesh);
       addBox(0.030, 0.026, halfW * 2 + 0.03, 2.772, nicheBaseY + yCut, nicheCenterZ, matLightWood, vAnte);
       wallEastGroup.add(vAnte); nicheVariants.ante = vAnte;
 
-      // --- VARIANTE 5: VERO SPECCHIO AD ARCO (REFLECTOR IN TEMPO REALE!) + GOLA LED + PIANTINA ---
       const vMir = new THREE.Group();
-      const mirReflector = new Reflector(new THREE.CircleGeometry(nicheR - 0.006, 36, 0, Math.PI), {
-        clipBias: 0.003,
-        textureWidth: 768,
-        textureHeight: 768,
-        color: 0xdde5ea
-      });
-      mirReflector.rotation.y = -Math.PI / 2;
-      mirReflector.position.set(3.038, nicheBaseY, nicheCenterZ);
-      vMir.add(mirReflector);
-
-      // Gola LED perimetrale lungo la curva dell'arco
+      const mirReflector = new Reflector(new THREE.CircleGeometry(nicheR - 0.006, 36, 0, Math.PI), { clipBias: 0.003, textureWidth: 768, textureHeight: 768, color: 0xdde5ea });
+      mirReflector.rotation.y = -Math.PI / 2; mirReflector.position.set(3.038, nicheBaseY, nicheCenterZ); vMir.add(mirReflector);
       const ledHalo = new THREE.Mesh(new THREE.TorusGeometry(nicheR - 0.016, 0.014, 8, 36, Math.PI), matNicheOpal);
       ledHalo.rotation.y = -Math.PI / 2; ledHalo.position.set(2.785, nicheBaseY, nicheCenterZ); vMir.add(ledHalo);
-      // Mensolina rovere + piantina + vasetto in primo piano (che ora si specchiano davvero!)
       addBox(0.26, 0.030, nicheR * 2 - 0.02, 2.90, nicheBaseY + 0.016, nicheCenterZ, matLightWood, vMir);
-      const pot2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.042, 0.095, 16), matBrass);
-      pot2.position.set(2.88, nicheBaseY + 0.078, nicheCenterZ - 0.02); vMir.add(pot2);
-      const b2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.08, 1), matPlant);
-      b2.position.set(2.88, nicheBaseY + 0.165, nicheCenterZ - 0.02); vMir.add(b2);
-      const b3 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.055, 1), matPlant);
-      b3.position.set(2.85, nicheBaseY + 0.145, nicheCenterZ + 0.04); vMir.add(b3);
-      const vase = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.038, 0.15, 14), matCeramic);
-      vase.position.set(2.89, nicheBaseY + 0.105, nicheCenterZ + 0.48); vMir.add(vase);
+      const pot2 = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.042, 0.095, 16), matBrass); pot2.position.set(2.88, nicheBaseY + 0.078, nicheCenterZ - 0.02); vMir.add(pot2);
+      const b2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.08, 1), matPlant); b2.position.set(2.88, nicheBaseY + 0.165, nicheCenterZ - 0.02); vMir.add(b2);
+      const b3 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.055, 1), matPlant); b3.position.set(2.85, nicheBaseY + 0.145, nicheCenterZ + 0.04); vMir.add(b3);
+      const vase = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.038, 0.15, 14), matCeramic); vase.position.set(2.89, nicheBaseY + 0.105, nicheCenterZ + 0.48); vMir.add(vase);
       wallEastGroup.add(vMir); nicheVariants.specchio = vMir;
     }
 
@@ -614,7 +621,6 @@
         if (mixerWidgets.niche) mixerWidgets.niche.syncCard();
       }
     }
-
     function updateNicheBrickPaint(painted) {
       matNicheCols.map = painted ? texBrickPainted : texBrickRed;
       matNicheCols.color.copy(painted ? customMaterials.pareti.color : new THREE.Color(0xffffff));
@@ -703,7 +709,7 @@
       }
     }
 
-    // --- BAGNO SOPPALCO (CON SPECCHIO RIFLETTENTE REALE ANCHE IN BAGNO!) ---
+    // Bagno Soppalco
     {
       const bathH = H_CUC - Y_SOP, tileH = 2.12;
       addBox(0.18, bathH, 0.10, -1.86, Y_SOP + bathH / 2, 6.95, customMaterials.pareti);
@@ -763,13 +769,22 @@
       bathMirror.rotation.y = Math.PI / 2; bathMirror.position.set(-1.92, Y_SOP + 1.44, 6.62); scene.add(bathMirror);
     }
 
-    // --- ARREDI INTERATTIVI ---
+    // Arredi Interattivi
     function registerFurniture(id, name, pos, fn) {
       const grp = new THREE.Group(); grp.position.set(...pos); fn(grp);
       const item = { id, name, group: grp, initPos: new THREE.Vector3(...pos), initRotY: 0 };
       grp.traverse(ch => { if (ch.isMesh) ch.userData.furnitureItem = item; });
       scene.add(grp); furnitureList.push(item); return item;
     }
+
+    registerFurniture('frigo', '🧊 Frigo Libera Installazione Inox', [0.32, 0, 4.54], g => {
+      addBox(0.62, 1.88, 0.60, 0, 0.94, 0, matInox, g);
+      addBox(0.635, 0.016, 0.61, 0, 0.68, 0, matMetal, g);
+      addBox(0.025, 0.42, 0.02, 0.325, 1.02, -0.22, matChrome, g);
+      addBox(0.025, 0.24, 0.02, 0.325, 0.48, -0.22, matChrome, g);
+      addBox(0.006, 0.08, 0.05, 0.312, 1.52, 0, matMetal, g);
+      addBox(0.008, 0.022, 0.032, 0.314, 1.53, 0, matScreen, g);
+    });
 
     let deskPivot = null, deskLaptopGrp = null, deskFolded = false, deskCurAngle = 0;
     registerFurniture('scrivania', '💻 Scrivania Ribaltabile (100×48)', [1.88, Y_SOP, 7.58], g => {
@@ -837,10 +852,6 @@
         ch.position.set(c.x, 0, c.z); ch.rotation.y = c.r; g.add(ch);
       });
     });
-    registerFurniture('frigo', 'Colonna Frigo / Dispensa', [0.30, 0, 4.55], g => {
-      addBox(0.60, 1.92, 0.68, 0, 0.96, 0, customMaterials.cucinaMob, g);
-      addBox(0.62, 1.92, 0.03, 0, 0.96, -0.34, customMaterials.legnoMobili, g);
-    });
     registerFurniture('cucina', 'Blocco Cucina (Piano/Lavello)', [0.12, 0, 5.95], g => {
       addBox(0.62, 0.86, 2.05, 0, 0.43, 0, customMaterials.cucinaMob, g);
       addBox(0.64, 0.04, 2.08, 0, 0.88, 0, matWhite, g);
@@ -877,7 +888,7 @@
       addBox(0.02, 0.14, 0.03, 0.06, 0.82, -0.31, matChrome, g);
     });
 
-    // --- PROGETTO ILLUMINOTECNICO (8 CIRCUITI) ---
+    // Illuminazione (8 Circuiti + Luce interna sottosoppalco)
     function kelvinToColor(k) {
       const t = THREE.MathUtils.clamp((k - 2200) / 2800, 0, 1);
       const c1 = new THREE.Color(0xff9c42), c2 = new THREE.Color(0xffd7a1), c3 = new THREE.Color(0xfff4e6), c4 = new THREE.Color(0xeef5ff);
@@ -892,6 +903,7 @@
     dirLight.shadow.camera.left = -7; dirLight.shadow.camera.right = 8; dirLight.shadow.camera.top = 11; dirLight.shadow.camera.bottom = -6;
     dirLight.shadow.bias = -0.0008; scene.add(dirLight);
     const corteWindowLight = new THREE.PointLight(0xd9ecff, 0.75, 4.2, 1.8); corteWindowLight.position.set(-1.55, Y_SOP + 1.35, 7.50); scene.add(corteWindowLight);
+    const underLight = new THREE.PointLight(0xffe6bf, 1.6, 4.8, 1.5); underLight.position.set(0.25, 1.25, 8.05); scene.add(underLight);
 
     const lightCircuits = {}, circuitOrder = [];
     function registerCircuit({ id, name, maxIntensity, defaultOn, defaultPct, defaultKelvin, buildFn }) {
@@ -962,8 +974,7 @@
     registerCircuit({ id: 'niche', name: '☀️ Luce Nicchia / Finta Finestra', maxIntensity: 3.0, defaultOn: true, defaultPct: 80, defaultKelvin: 3000, buildFn: (grp, lights, em) => {
       em.push(matNicheOpal, matFluted);
       const l = new THREE.PointLight(0xfff1dc, 2.4, 5.8, 1.45);
-      l.position.set(2.42, 1.52, nicheCenterZ); grp.add(l);
-      lights.push({ light: l, w: 1 });
+      l.position.set(2.42, 1.52, nicheCenterZ); grp.add(l); lights.push({ light: l, w: 1 });
     }});
     registerCircuit({ id: 'lamps', name: '🛋️ Abat-Jour Mensola Divano', maxIntensity: 1.8, defaultOn: true, defaultPct: 70, defaultKelvin: 2500, buildFn: (grp, lights, em) => {
       em.push(matAbatJour);
@@ -1024,7 +1035,7 @@
       });
     }
 
-    // --- SELEZIONE ARREDI & RAYCASTING ---
+    // Selezione arredi & Raycasting
     let selectedItem = null;
     const selectionBox = new THREE.BoxHelper(new THREE.Object3D(), 0xf4a259);
     selectionBox.visible = false; scene.add(selectionBox);
@@ -1083,7 +1094,7 @@
       }
     });
 
-    // --- COLORI & PALETTE ---
+    // Colori & Palette
     const colorInputs = {};
     function setColorByKey(key, hex) {
       if (key === 'pavParquet') allParquetMats.forEach(m => m.color.set(hex));
@@ -1097,6 +1108,7 @@
       if (colorInputs[key]) colorInputs[key].value = hex;
     }
     const colorConfig = [
+      { key: 'cucinaMob', label: 'Sportelli Azzurri & Cucina', def: '#7ea4b3' },
       { key: 'bagnoTile', label: 'Grès Bagno (Avorio/Crema)', def: '#efe7d8' },
       { key: 'pavParquet', label: 'Parquet (Listoni 19 cm)', def: '#c49a6c' },
       { key: 'pareti', label: 'Pareti (Intonaco)', def: '#f4f1ea' },
@@ -1104,7 +1116,6 @@
       { key: 'travi', label: 'Travi e Travicelli', def: '#3b2416' },
       { key: 'infissi', label: 'Infissi e Porte', def: '#452b1b' },
       { key: 'scala', label: 'Scala e Balaustra', def: '#3a2417' },
-      { key: 'cucinaMob', label: 'Mobili Cucina', def: '#7ea4b3' },
       { key: 'divano', label: 'Divano & Sedia', def: '#4b709c' },
       { key: 'legnoMobili', label: 'Armadio e Legni', def: '#8f562e' }
     ];
@@ -1125,14 +1136,14 @@
     });
     function applyPalette(name) { const p = palettes[name]; if (p) Object.entries(p).forEach(([k, h]) => setColorByKey(k, h)); }
 
-    // --- ETICHETTE, VISTE E PRIMA PERSONA ---
+    // Etichette, Viste & Prima Persona
     const labelEls = [
-      { text:'Soggiorno (Cieco)', sub:'2,67 × 3,24 m • H 4,01 m', pos:new THREE.Vector3(1.50, 1.4, 1.8) },
-      { text:'Tavolo Sotto Arco', sub:'150 × 55 cm', pos:new THREE.Vector3(0.95, 1.55, 3.55) },
+      { text:'Frigo Libera Inst. Inox', sub:'60 × 64 × H 188 cm', pos:new THREE.Vector3(0.42, 1.55, 4.54) },
+      { text:'Dispensa Recuperata (Sx)', sub:'Mobile segato H 140 • Prof. 62 cm', pos:new THREE.Vector3(1.48, 0.95, 7.05) },
+      { text:'Accesso Sottosoppalco (Dx)', sub:'Ex sportello frigo • Muretto 8 cm con varchi', pos:new THREE.Vector3(0.80, 0.95, 7.05) },
       { text:'Nicchia Scavata (5 Soluzioni)', sub:'Prof. 30 cm • Specchio reale', pos:new THREE.Vector3(2.85, 1.95, 4.46) },
       { text:'Scrivania Ribaltabile', sub:'100 × 48 cm su misura', pos:new THREE.Vector3(1.62, 2.55, 7.58) },
       { text:'Soppalco / Letto 150×200', sub:'4,80 × 2,50 m', pos:new THREE.Vector3(-0.35, 2.55, 8.70) },
-      { text:'Finestra Corte + Fan Coil', sub:'Spazio libero 1,00 m', pos:new THREE.Vector3(-1.60, 2.55, 7.50) },
       { text:'Bagno 1,45×1,10', sub:'Doccia Saloon • Rubinetto lato corto dx', pos:new THREE.Vector3(-1.22, 2.88, 6.35) },
       { text:'Lavatoio Oblò', sub:'Pilozzo 34×56 cm', pos:new THREE.Vector3(3.12, 2.65, 9.04) }
     ].map(item => {
@@ -1150,15 +1161,17 @@
     }
 
     const presets = {
-      plastico:  { pos:[7.5,7.3,3.0],     target:[0.5,1.4,5.5],    cutE:true,  cutW:false, ceil:false },
-      nicchia:   { pos:[0.78,1.62,4.78],  target:[2.90,1.48,4.46], cutE:false, cutW:false, ceil:true },
-      cucina:    { pos:[1.85,1.68,4.05],  target:[0.45,1.32,5.65], cutE:false, cutW:false, ceil:true },
-      soggiorno: { pos:[2.32,1.70,0.42],  target:[0.95,1.55,3.8],  cutE:false, cutW:false, ceil:true },
-      arco:      { pos:[2.15,1.68,2.05],  target:[0.90,1.35,4.4],  cutE:false, cutW:false, ceil:true },
-      scrivania: { pos:[0.30,3.15,8.65],  target:[1.65,2.22,7.52], cutE:false, cutW:false, ceil:true },
-      soppalco:  { pos:[1.95,3.05,8.20],  target:[-0.85,2.25,8.35], cutE:false, cutW:false, ceil:true },
-      bagno:     { pos:[-1.45,2.85,6.05], target:[-0.95,2.45,6.78], cutE:false, cutW:false, ceil:true },
-      lavatoio:  { pos:[1.95,3.05,8.75],  target:[3.20,2.65,9.04], cutE:false, cutW:false, ceil:true }
+      plastico:      { pos:[7.5,7.3,3.0],     target:[0.5,1.4,5.5],    cutE:true,  cutW:false, ceil:false },
+      sottosoppalco: { pos:[1.45,1.28,4.65],  target:[1.05,0.72,7.15], cutE:false, cutW:false, ceil:true },
+      dentro_sotto:  { pos:[0.78,0.85,7.25],  target:[-0.20,0.68,8.35], cutE:false, cutW:false, ceil:true },
+      cucina:        { pos:[2.05,1.62,3.85],  target:[0.40,1.15,5.75], cutE:false, cutW:false, ceil:true },
+      nicchia:       { pos:[0.78,1.62,4.78],  target:[2.90,1.48,4.46], cutE:false, cutW:false, ceil:true },
+      soggiorno:     { pos:[2.32,1.70,0.42],  target:[0.95,1.55,3.8],  cutE:false, cutW:false, ceil:true },
+      arco:          { pos:[2.15,1.68,2.05],  target:[0.90,1.35,4.4],  cutE:false, cutW:false, ceil:true },
+      scrivania:     { pos:[0.30,3.15,8.65],  target:[1.65,2.22,7.52], cutE:false, cutW:false, ceil:true },
+      soppalco:      { pos:[1.95,3.05,8.20],  target:[-0.85,2.25,8.35], cutE:false, cutW:false, ceil:true },
+      bagno:         { pos:[-1.45,2.85,6.05], target:[-0.95,2.45,6.78], cutE:false, cutW:false, ceil:true },
+      lavatoio:      { pos:[1.95,3.05,8.75],  target:[3.20,2.65,9.04], cutE:false, cutW:false, ceil:true }
     };
     let camAnim = null;
     function goToView(key) {
@@ -1169,6 +1182,7 @@
       document.getElementById('chk-ceiling').checked = p.ceil;  ceilingGroup.visible = p.ceil;
       if (key === 'bagno' && !doors.bagno.isOpen) toggleDoor('bagno');
       if (key === 'lavatoio' && !doors.lavatoio.isOpen) toggleDoor('lavatoio');
+      if (key === 'dentro_sotto' && !doors.ripostiglio.isOpen) toggleDoor('ripostiglio');
       camAnim = { startPos: camera.position.clone(), endPos: new THREE.Vector3(...p.pos), startTarget: controls.target.clone(), endTarget: new THREE.Vector3(...p.target), t: 0 };
     }
 
@@ -1187,11 +1201,11 @@
         wallEastGroup.visible = true; document.getElementById('chk-cut-east').checked = false;
         wallWestGroup.visible = true; document.getElementById('chk-cut-west').checked = false;
         ceilingGroup.visible = true;  document.getElementById('chk-ceiling').checked = true;
-        help.textContent = 'WASD / Frecce per camminare • Clicca porte e ante saloon per aprirle • Trascina per guardarti intorno';
+        help.textContent = 'WASD / Frecce per camminare • Clicca porte e sportelli azzurri per aprirli • Trascina per guardarti intorno';
       } else {
         controls.enabled = true;
         const d = new THREE.Vector3(); camera.getWorldDirection(d); controls.target.copy(camera.position).add(d.multiplyScalar(2.5));
-        help.textContent = 'Ruota la camera davanti allo specchio per vedere il riflesso reale della piantina e della stanza!';
+        help.textContent = 'Clicca i 2 sportelli azzurri sotto il soppalco per aprire Dispensa (sx) e Accesso Sottosoppalco (dx)!';
       }
     }
 
@@ -1233,13 +1247,13 @@
       }
       const x = camera.position.x, z = camera.position.z;
       let floorY = 0;
-      if (z >= Z_STAIR_END) floorY = Y_SOP;
+      if (z >= Z_STAIR_END && camera.position.y > 1.80) floorY = Y_SOP;
       else if (x >= 1.85 && x <= 2.75 && z >= Z_STAIR_START - 0.1 && z < Z_STAIR_END) floorY = THREE.MathUtils.clamp((z - Z_STAIR_START) / (Z_STAIR_END - Z_STAIR_START), 0, 1) * Y_SOP;
       else if (z >= Z_BATH_N && camera.position.y > 2.30) floorY = Y_SOP;
-      camera.position.y = THREE.MathUtils.lerp(camera.position.y, floorY + (floorY > 0.8 ? 1.48 : 1.60), 0.14);
+      const eyeH = floorY > 0.8 ? 1.48 : (z > 6.95 ? 1.10 : 1.60);
+      camera.position.y = THREE.MathUtils.lerp(camera.position.y, floorY + eyeH, 0.14);
     }
 
-    // --- EVENTI UI ---
     function activateTab(id) {
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === id));
       document.querySelectorAll('.tab-content').forEach(c => c.classList.toggle('active', c.id === id));
@@ -1285,9 +1299,8 @@
     applyLightPreset('architettonico');
     updateNicheBrickPaint(true);
     setNicheMode('specchio');
-    goToView('nicchia');
+    goToView('sottosoppalco');
 
-    // --- LOOP DI RENDERING ---
     const clock = new THREE.Clock();
     function animate() {
       requestAnimationFrame(animate);
